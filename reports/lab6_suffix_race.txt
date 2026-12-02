@@ -1,0 +1,30 @@
+=== race run 1 ===
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Failed!  - Failed:     1, Passed:    18, Skipped:     0, Total:    19, Duration: 86 ms - OrderFlow.Application.Tests.dll (net10.0)
+exit=1
+=== race run 2 ===
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Failed!  - Failed:     1, Passed:    18, Skipped:     0, Total:    19, Duration: 84 ms - OrderFlow.Application.Tests.dll (net10.0)
+exit=1
+=== race run 3 ===
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Failed!  - Failed:     1, Passed:    18, Skipped:     0, Total:    19, Duration: 83 ms - OrderFlow.Application.Tests.dll (net10.0)
+exit=1
+=== race run 4 ===
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Failed!  - Failed:     1, Passed:    18, Skipped:     0, Total:    19, Duration: 82 ms - OrderFlow.Application.Tests.dll (net10.0)
+exit=1
+=== race run 5 ===
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Failed!  - Failed:     1, Passed:    18, Skipped:     0, Total:    19, Duration: 81 ms - OrderFlow.Application.Tests.dll (net10.0)
+exit=1

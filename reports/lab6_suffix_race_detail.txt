@@ -1,0 +1,56 @@
+Test run for D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\bin\Debug\net10.0\OrderFlow.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.05]   Discovering: OrderFlow.Application.Tests
+[xUnit.net 00:00:00.08]   Discovered:  OrderFlow.Application.Tests
+[xUnit.net 00:00:00.09]   Starting:    OrderFlow.Application.Tests
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Creating_an_order_for_an_unknown_customer_reports_not_found [18 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.The_code_counts_on_a_customers_first_order [2 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Totals_use_the_stored_customer_tier_when_the_order_has_no_customer [5 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Repeating_a_product_merges_its_quantity_on_the_public_creation_path [1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.The_code_does_not_count_when_an_earlier_order_was_placed [< 1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.A_shipped_order_cannot_be_cancelled_when_the_variant_disallows_it [2 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Placing_an_order_reduces_stock_and_emails_the_customer [6 ms]
+[xUnit.net 00:00:00.18]       Expected order.Number "OF-20260310-09300042" to end with "17".
+[xUnit.net 00:00:00.18]       Stack Trace:
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+[xUnit.net 00:00:00.19]            at FluentAssertions.Primitives.StringAssertions`1.EndWith(String expected, String because, Object[] becauseArgs)
+[xUnit.net 00:00:00.18]     OrderFlow.Application.Tests.SuffixWriter17Tests.Creates_two_thousand_orders_with_suffix_17 [FAIL]
+[xUnit.net 00:00:00.19]         D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\SuffixRaceTests.cs(42,0): at OrderFlow.Application.Tests.SuffixWriter17Tests.Creates_two_thousand_orders_with_suffix_17()
+[xUnit.net 00:00:00.19]         --- End of stack trace from previous location ---
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Paying_a_first_order_applies_the_promo_and_volume_discounts [2 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Creating_an_order_persists_customer_lines_and_normalized_code [5 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Adding_a_line_to_a_placed_order_is_refused_without_changing_the_order [1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.A_new_order_number_has_the_promised_date_time_and_two_digit_suffix [1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.A_draft_exactly_thirty_days_old_can_be_placed [< 1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Paying_a_later_order_with_the_code_applies_only_the_volume_discount [< 1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Placing_an_order_over_available_stock_fails_without_sending_mail_or_changing_stock [2 ms]
+  Failed OrderFlow.Application.Tests.SuffixWriter17Tests.Creates_two_thousand_orders_with_suffix_17 [53 ms]
+  Error Message:
+   Expected order.Number "OF-20260310-09300042" to end with "17".
+  Stack Trace:
+     at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+   at FluentAssertions.Primitives.StringAssertions`1.EndWith(String expected, String because, Object[] becauseArgs)
+   at OrderFlow.Application.Tests.SuffixWriter17Tests.Creates_two_thousand_orders_with_suffix_17() in D:\Тестування\лаб5\OrderFlow\tests\OrderFlow.Application.Tests\SuffixRaceTests.cs:line 42
+--- End of stack trace from previous location ---
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Shipping_a_paid_order_sets_status_and_time [< 1 ms]
+[xUnit.net 00:00:00.20]   Finished:    OrderFlow.Application.Tests
+  Passed OrderFlow.Application.Tests.OrderServiceTests.An_expired_draft_cannot_be_placed [< 1 ms]
+  Passed OrderFlow.Application.Tests.OrderServiceTests.Cancelling_a_placed_order_restores_stock_and_records_the_cancellation [< 1 ms]
+  Passed OrderFlow.Application.Tests.SuffixWriter42Tests.Creates_two_thousand_orders_with_suffix_42 [78 ms]
+
+Test Run Failed.
+Total tests: 19
+     Passed: 18
+     Failed: 1
+ Total time: 0.5490 Seconds
