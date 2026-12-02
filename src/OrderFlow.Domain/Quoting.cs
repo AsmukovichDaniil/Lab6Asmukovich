@@ -47,10 +47,12 @@ public static class Quoting
         decimal shipping = ShippingFor(net, parcels, r);
         decimal vat = Round(r.Vat.VatFor(net + shipping));
         var quote = new Quote(subtotal, discount, net, parcels, shipping, vat, net + shipping + vat);
-        Debug.Assert(quote.Discount >= 0m && quote.Discount <= quote.Subtotal);
-        Debug.Assert(quote.Net == quote.Subtotal - quote.Discount);
-        Debug.Assert(quote.Shipping >= 0m && quote.Vat >= 0m);
-        Debug.Assert(quote.Total == quote.Net + quote.Shipping + quote.Vat);
+
+        Debug.Assert(quote.Discount >= 0m && quote.Discount <= quote.Subtotal, "The discount is outside 0..subtotal.");   // post-conditions
+        Debug.Assert(quote.Net == quote.Subtotal - quote.Discount, "Net is not subtotal less discount.");
+        Debug.Assert(quote.Shipping >= 0m, "Shipping is negative.");
+        Debug.Assert(quote.Vat >= 0m, "VAT is negative: the VAT scheme broke its contract.");
+        Debug.Assert(quote.Total == quote.Net + quote.Shipping + quote.Vat, "Total is not net + shipping + VAT.");
         return quote;
     }
 

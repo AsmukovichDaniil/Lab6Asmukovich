@@ -1,6 +1,6 @@
 # OrderFlow
 
-A small order-and-invoicing service: web interface, REST API, SQLite database. It is the product under test in the laboratory works of the course *Software Testing, Verification, and Validation*. This is release **1.4**.
+A small order-and-invoicing service: web interface, REST API, SQLite database. It is the product under test in the laboratory works of the course *Software Testing, Verification, and Validation*. This is release **1.5**.
 
 ## Run it
 
@@ -33,7 +33,7 @@ docker run -p 5000:5000 -e ORDERFLOW_VARIANT=<your number> orderflow
 dotnet test
 ```
 
-runs every test project in the solution: the six smoke tests in `tests/OrderFlow.Smoke`, the domain tests in `tests/OrderFlow.Domain.Tests`, and the three suites over the quote engine in `tests/OrderFlow.Quote.SuiteA`, `SuiteB` and `SuiteC`. To run one project only:
+runs every test project in the solution: the six smoke tests in `tests/OrderFlow.Smoke`, the domain tests in `tests/OrderFlow.Domain.Tests`, the three suites over the quote engine in `tests/OrderFlow.Quote.SuiteA`, `SuiteB` and `SuiteC`, and the unit tests of the application layer in `tests/OrderFlow.Application.Tests` (new in 1.5). To run one project only:
 
 ```
 dotnet test tests/OrderFlow.Domain.Tests
@@ -55,15 +55,24 @@ dotnet test tests/OrderFlow.Domain.Tests
 - `src/OrderFlow.Api` — web pages and API (ASP.NET Core)
 - `src/OrderFlow.Application`, `src/OrderFlow.Domain`, `src/OrderFlow.Infrastructure` — the layers behind it
 - `tests/OrderFlow.Smoke` — six smoke tests through the web host
-- `tests/OrderFlow.Domain.Tests` — the unit tests of the domain: the pricing tests and the quote tests, both reviewed
+- `tests/OrderFlow.Domain.Tests` — the unit tests of the domain: the pricing tests, the quote tests, the basket, VAT-scheme and loyalty tests, all reviewed
+- `tests/OrderFlow.Application.Tests` — the unit tests of `OrderService`, written with Moq (new in 1.5)
 - `tests/OrderFlow.Quote.SuiteA`, `SuiteB`, `SuiteC` — three further suites over the quote engine, by three authors (new in 1.4)
 - `.github/workflows/ci.yml` — the CI workflow
 - `kit/PRODUCT.md` — the product description
 - `kit/QUOTE_POLICY.md` — the specification of the quote policy (new in 1.3)
-- `kit/LOYALTY_POLICY.md` — the specification of the loyalty points, not yet implemented (new in 1.4)
+- `kit/LOYALTY_POLICY.md` — the specification of the loyalty points, implemented in 1.5 (`OrderFlow.Domain.Loyalty`)
 - `.config/dotnet-tools.json` — the tool manifest: Stryker.NET and ReportGenerator (`dotnet tool restore`)
 - `kit/requests.http` — a request notebook for the API
 - `kit/templates/` — investigation note, bug report, significance table, PROOF report, dashboard; and the Lab 1 templates
+
+## New in 1.5
+
+Two changes to orders: a **draft expires** thirty days after it was created and cannot be placed any more, and the **confirmation e-mail states the amount due**. The **loyalty points** approved in 1.4 are implemented (`src/OrderFlow.Domain/Loyalty.cs`) and the quote operation returns them (`points` in the response of `POST /api/quote`). The basket states its contract, the VAT schemes honour the contract of their base class, the engine checks its post-conditions in Debug builds, and the quote operation validates the quantity before the basket sees it. The domain test project now holds the reviewed basket, VAT-scheme and loyalty tests next to the pricing and quote tests. The application layer has unit tests for the first time: `tests/OrderFlow.Application.Tests`, seventeen tests over `OrderService` written with Moq; run them with
+
+```
+dotnet test tests/OrderFlow.Application.Tests
+```
 
 ## New in 1.4
 
@@ -85,14 +94,3 @@ cd tests/OrderFlow.Domain.Tests && dotnet stryker
 ```
 
 Release 1.2 added `tests/OrderFlow.Domain.Tests` and the completed CI workflow. Release 1.1 added the Outbox page and `GET /api/outbox`, the request log with error ids and `GET /api/log`, `POST /api/test/reset` and the *Reset demo data* button, the Support inbox (manager) and five more demo orders. See `kit/PRODUCT.md`.
-
-## Laboratory 5 submission materials
-
-This repository is currently private. Grant your instructor access or change the visibility before submitting.
-
-- [Formatted report for variant 2](Lab5_Асмукович_2.docx)
-- [Manual OrderFlow API and request-log evidence](reports/orderflow_manual_run.txt)
-- [Four-pillar assessment and mutation results](docs/lab5_pillars.md)
-- [TDD branch commit history](docs/lab5_tdd_git_log.txt)
-- [Successful CI run on `main`](https://github.com/AsmukovichDaniil/Lab5Asmukovich/actions/runs/46990993055)
-- [Successful CI run on `lab5-loyalty`](https://github.com/AsmukovichDaniil/Lab5Asmukovich/actions/runs/46990987299)

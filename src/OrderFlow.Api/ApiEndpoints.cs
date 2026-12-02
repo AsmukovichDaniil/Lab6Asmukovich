@@ -14,11 +14,11 @@ public record CreateOrderRequest(int? CustomerId, string? PromoCode, List<LineRe
 public record AddressRequest(string Address, string City, string Country);
 public record QuoteRequest(int? CustomerId, string? PromoCode, List<LineRequest>? Lines);
 public record QuoteDto(List<LineDto> Lines, int Items, decimal Subtotal, decimal Discount, decimal Net, int Parcels,
-    decimal Shipping, decimal Vat, decimal Total)
+    decimal Shipping, decimal Vat, decimal Total, int Points)
 {
-    public static QuoteDto From(Basket basket, Quote q) => new(
+    public static QuoteDto From(Basket basket, Quote q, int points) => new(
         basket.Lines.Select(l => new LineDto(l.ProductId, l.ProductName, l.UnitPrice, l.Quantity, (double)l.LineTotal)).ToList(),
-        basket.ItemCount, q.Subtotal, q.Discount, q.Net, q.Parcels, q.Shipping, q.Vat, q.Total);
+        basket.ItemCount, q.Subtotal, q.Discount, q.Net, q.Parcels, q.Shipping, q.Vat, q.Total, points);
 }
 
 public record ProductDto(int Id, string Sku, string Name, decimal Price, int Stock)
@@ -186,15 +186,16 @@ public static class ApiEndpoints
             foreach (var l in req.Lines ?? [])
             {
                 var product = await store.GetProductAsync(l.ProductId) ?? throw new NotFoundException("Product not found.");
-                // Quantity is external request data: reject it at the HTTP boundary before it reaches Basket's precondition.
-                if (l.Quantity is < 1 or > 100)
-                    return BadRequest($"The quantity of {product.Name} must be between 1 and 100.");
+                if (l.Quantity < 1) throw new DomainException($"The quantity of {product.Name} must be at least 1.");
                 basket.Add(product, l.Quantity);
             }
             bool isFirstOrder = await store.CountPlacedOrdersAsync(customerId, 0, clock.UtcNow) == 0;
-            var quote = basket.QuoteFor(customer.Tier, req.PromoCode, isFirstOrder, new QuoteRules());
-            return Results.Ok(QuoteDto.From(basket, quote));
-        }).RequireAuthorization().WithSummary("Quote an intended order under the quote policy (release 1.4)").AddEndpointFilter<DomainErrorFilter>();
+            var rules = new QuoteRules();
+            var quote = basket.QuoteFor(customer.Tier, req.PromoCode, isFirstOrder, rules);
+            bool promoApplied = Quoting.PromoApplies(req.PromoCode, quote.Subtotal, isFirstOrder, customer.Tier, rules);
+            int points = Loyalty.PointsFor(quote, customer.Tier, promoApplied, new LoyaltyRules());   // release 1.5
+            return Results.Ok(QuoteDto.From(basket, quote, points));
+        }).RequireAuthorization().WithSummary("Quote an intended order under the quote policy, with the loyalty points it earns (release 1.4; points since 1.5)").AddEndpointFilter<DomainErrorFilter>();
 
         // Release 1.1 — diagnostics
         var diag = app.MapGroup("/api").WithTags("Diagnostics");

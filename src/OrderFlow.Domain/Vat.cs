@@ -41,21 +41,17 @@ public sealed class ReverseChargeVat : VatScheme
 }
 
 /// <summary>
-/// Exports outside the VAT area: zero-rated. Consignments over the customs limit need a customs declaration
-/// before they can be quoted.
+/// Exports outside the VAT area: zero-rated. Whether a consignment needs a customs declaration is the quote
+/// operation's concern, decided from the consignment, not from the amount: the scheme keeps the base contract.
 /// </summary>
 public sealed class ExportVat(decimal customsLimit = 10_000m) : VatScheme
 {
     public decimal CustomsLimit => customsLimit;
     public override string Name => "Export";
-    public override decimal VatFor(decimal taxable)
-    {
-        // Customs declarations are an export requirement, not a restriction on the VAT calculation contract.
-        return 0m;
-    }
+    public override decimal VatFor(decimal taxable) => 0m;
 }
 
-/// <summary>A market with a tax-free allowance per order: VAT is charged on the part of the amount over the allowance.</summary>
+/// <summary>A market with a tax-free allowance per order: VAT is charged on the part of the amount over the allowance, and never falls below zero.</summary>
 public sealed class AllowanceVat(decimal rate = 0.20m, decimal allowance = 2_000m) : VatScheme
 {
     public decimal Rate => rate;
