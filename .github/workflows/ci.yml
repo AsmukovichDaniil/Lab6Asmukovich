@@ -20,6 +20,9 @@ jobs:
       - name: Build
         run: dotnet build OrderFlow.slnx --no-restore --configuration Release
       - name: Tests
+        env:
+          ORDERFLOW_VARIANT: '2'
+          DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
         run: dotnet test OrderFlow.slnx --no-build --configuration Release --logger "trx;LogFileName=results.trx"
       - name: Keep the test results
         if: always()
