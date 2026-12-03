@@ -4,7 +4,7 @@
 
 ## Підготовка
 
-Початкові підсумки всіх тестових проєктів після підготовки (SDK .NET 10, `ORDERFLOW_VARIANT=2`, `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`): Domain.Tests 140/140; Application.Tests 17/17; Smoke 6/6; Quote.SuiteA 6/6; SuiteB 12/12; SuiteC 7/7. Набори Quote та UI очікують інваріантний формат десяткових чисел; змінна середовища забезпечила його для тестового процесу.
+Початкові підсумки всіх тестових проєктів після підготовки (SDK .NET 10, `ORDERFLOW_VARIANT=2`, `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`): Domain.Tests 140/140; Application.Tests 17/17; Smoke 6/6; Quote.SuiteA 6/6; SuiteB 12/12; SuiteC 7/7. Набори Quote та UI очікують інваріантний формат десяткових чисел; змінна середовища забезпечила його для тестового процесу. PDF згадує сім тестових проєктів, але наданий OrderFlow.slnx містить шість; виконано всі шість наявних тестових проєктів.
 
 ## Завдання 1. Дублери та твердження
 
